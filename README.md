@@ -88,6 +88,12 @@
 
 </div>
 
+<div align="center">
+
+<img width="100%" alt="Isometric contribution calendar" src="./profile/metrics-isocalendar.svg" />
+
+</div>
+
 ## Engineering toolbox
 
 | Area | Technologies |
