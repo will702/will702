@@ -1,0 +1,150 @@
+{
+  "identity": {
+    "name": "Gregorius Willson",
+    "handle": "will702",
+    "monogram": "GW",
+    "role": "ML Systems Engineer · Quantitative Developer · Product Builder",
+    "summary": "I build measurable AI infrastructure on Apple Silicon, quantitative market-research systems, and focused technical products.",
+    "hero_line": "Building local AI on Apple Silicon, quantitative research systems, and focused software.",
+    "location": "Jakarta, Indonesia",
+    "short_location": "JAKARTA, ID",
+    "links": {
+      "portfolio": "https://willson.id",
+      "llms": "https://github.com/will702/will702/blob/master/llms.txt",
+      "github": "https://github.com/will702",
+      "linkedin": "https://www.linkedin.com/in/gregorius-willson-b63650208/",
+      "email": "mailto:willson2016pos@gmail.com",
+      "google_play": "https://play.google.com/store/apps/details?id=com.will702.uwtrackermobile"
+    }
+  },
+  "featured_systems": [
+    {
+      "name": "mlx-vision",
+      "repo": "will702/mlx-vision",
+      "url": "https://github.com/will702/mlx-vision",
+      "tagline": "Speculative OCR decoding for Apple Silicon.",
+      "summary": "An MLX toolkit for DeepSeek-OCR-2, GLM-OCR, and Unlimited-OCR with training-free and neural draft modes, benchmarking, a Python API, and an OpenAI-compatible server.",
+      "links": [],
+      "tags": ["Python", "MLX", "Speculative Decoding"]
+    },
+    {
+      "name": "small-rust-pdf-opener",
+      "repo": "will702/small-rust-pdf-opener",
+      "url": "https://github.com/will702/small-rust-pdf-opener",
+      "tagline": "Local-first Rust PDF viewer and editor.",
+      "summary": "Desktop PDF viewer and editor built with egui and MuPDF featuring smooth scrolling, crop, compression, visual + PKCS#12 signing, and opt-in offline OCR.",
+      "links": [],
+      "tags": ["Rust", "egui", "MuPDF", "Offline OCR"]
+    },
+    {
+      "name": "unlimited-ocr-mlx",
+      "repo": "will702/unlimited-ocr-mlx",
+      "url": "https://github.com/will702/unlimited-ocr-mlx",
+      "tagline": "Quantized Unlimited-OCR on Apple Silicon.",
+      "summary": "Runs Unlimited-OCR via MLX MXFP8 (mlx-vlm 0.6+) with native loading fixes for fast local document parsing and structured text extraction.",
+      "links": [
+        {
+          "label": "Hugging Face",
+          "url": "https://huggingface.co/mlx-community/Unlimited-OCR-mxfp8"
+        }
+      ],
+      "tags": ["Python", "MLX", "MXFP8", "Document Parsing"]
+    },
+    {
+      "name": "StockPro",
+      "repo": null,
+      "url": "https://ipo-tracker.site/",
+      "tagline": "Production research terminal for Indonesian equities.",
+      "summary": "Connects automated IDX data pipelines, technical and fundamental analysis, broker-flow research, screeners, paper trading, and AI-assisted workflows. Source is private.",
+      "links": [
+        {
+          "label": "Live product",
+          "url": "https://ipo-tracker.site/"
+        },
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.will702.uwtrackermobile"
+        }
+      ],
+      "tags": ["Next.js", "TypeScript", "PostgreSQL", "Quant"]
+    },
+    {
+      "name": "QuakeSense",
+      "repo": "will702/Quakesense.swiftpm",
+      "url": "https://github.com/will702/Quakesense.swiftpm",
+      "tagline": "Earthquake-survival simulation through physical interaction.",
+      "summary": "A two-minute Swift Playground combining SpriteKit physics, Core Motion controls, procedural audio, seismic haptics, accessible feedback, and a scored debrief.",
+      "links": [],
+      "tags": ["SwiftUI", "SpriteKit", "Core Haptics"]
+    },
+    {
+      "name": "statement-to-tikz",
+      "repo": "will702/statement-to-tikz",
+      "url": "https://github.com/will702/statement-to-tikz",
+      "tagline": "Constraint-solved diagrams from olympiad geometry.",
+      "summary": "Converts geometry statements into a GeometryIR, solves supported constraints with SciPy, emits standalone TikZ, and reports residuals or schematic fallbacks.",
+      "links": [],
+      "tags": ["Python", "SciPy", "TikZ"]
+    },
+    {
+      "name": "Interactive ML",
+      "repo": "will702/interactive-ml",
+      "url": "https://interactive-ml-drab.vercel.app/",
+      "tagline": "Browser laboratory for machine-learning intuition.",
+      "summary": "Makes optimization, clustering, dimensionality reduction, and decision boundaries directly manipulable through real-time visual experiments.",
+      "links": [
+        {
+          "label": "Live lab",
+          "url": "https://interactive-ml-drab.vercel.app/"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/will702/interactive-ml"
+        }
+      ],
+      "tags": ["React", "TypeScript", "Data Viz"]
+    },
+    {
+      "name": "Laundry Management System",
+      "repo": null,
+      "url": null,
+      "tagline": "Offline-first operations software for an Indonesian laundry.",
+      "summary": "Covers receipts, server-verified pricing, ESC/POS thermal printing, scheduled reporting, audit history, and tool-constrained AI analysis. Source is private.",
+      "links": [],
+      "tags": ["NestJS", "Prisma", "SQLite", "Claude"]
+    }
+  ],
+  "recent_activity": {
+    "limit": 5,
+    "exclude_repos": ["will702"],
+    "require_description": true
+  },
+  "toolbox": [
+    {
+      "area": "ML systems",
+      "technologies": "MLX, PyTorch, transformers, ONNX, TensorFlow Lite, speculative decoding, evaluation"
+    },
+    {
+      "area": "Quant & data",
+      "technologies": "pandas, time-series modeling, automated ETL, backtesting, portfolio analytics"
+    },
+    {
+      "area": "Product & systems",
+      "technologies": "TypeScript, React, Next.js, Rust, Go, SwiftUI, Flutter, PostgreSQL, Playwright"
+    }
+  ],
+  "recognition": [
+    {
+      "title": "Komodo Math Competition",
+      "detail": "1st internationally in the Dragon category among 1,100+ participants from 65 countries."
+    },
+    {
+      "title": "Stanford Math Tournament",
+      "detail": "Distinguished Honorable Mention in Calculus among 1,700+ participants."
+    },
+    {
+      "title": "BRICS Industrial Innovation Contest",
+      "detail": "Top 10 in Green Industry among 100+ teams."
+    }
+  ]
+}

@@ -1,16 +1,14 @@
 <div align="center">
 
-# Gregorius Willson
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/hero-dark.svg" />
+  <img width="100%" alt="Gregorius Willson — ML Systems Engineer · Quantitative Developer · Product Builder" src="./profile/hero-light.svg" />
+</picture>
 
-### ML Systems Engineer · Quantitative Developer · Product Builder
+<br />
+<br />
 
-I build measurable AI infrastructure, quantitative research systems, and products that make complex models useful.
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-Explore-111827?style=for-the-badge&logo=vercel&logoColor=white)](https://porto-showcase.vercel.app/)
-[![AI Profile](https://img.shields.io/badge/LLMs.txt-Agent_Readable-334155?style=for-the-badge)](https://porto-showcase.vercel.app/llms.txt)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gregorius-willson-b63650208/)
-[![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:willson2016pos@gmail.com)
-[![Google Play](https://img.shields.io/badge/Google_Play-UW_Tracker-34A853?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.will702.uwtrackermobile)
+[Portfolio](https://willson.id) · [AI Profile (`llms.txt`)](https://github.com/will702/will702/blob/master/llms.txt) · [LinkedIn](https://www.linkedin.com/in/gregorius-willson-b63650208/) · [Email](mailto:willson2016pos@gmail.com) · [Google Play](https://play.google.com/store/apps/details?id=com.will702.uwtrackermobile)
 
 </div>
 
@@ -18,71 +16,85 @@ I build measurable AI infrastructure, quantitative research systems, and product
 
 ## Selected systems
 
-### [mlx-vision](https://github.com/will702/mlx-vision)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/will702/mlx-vision"><strong>mlx-vision</strong></a> <sup>★ 1</sup><br />
+      <strong>Speculative OCR decoding for Apple Silicon.</strong> An MLX toolkit for DeepSeek-OCR-2, GLM-OCR, and Unlimited-OCR with training-free and neural draft modes, benchmarking, a Python API, and an OpenAI-compatible server.<br /><br />
+      <code>Python</code> <code>MLX</code> <code>Speculative Decoding</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/will702/small-rust-pdf-opener"><strong>small-rust-pdf-opener</strong></a> <sup>★ 5</sup><br />
+      <strong>Local-first Rust PDF viewer and editor.</strong> Desktop PDF viewer and editor built with egui and MuPDF featuring smooth scrolling, crop, compression, visual + PKCS#12 signing, and opt-in offline OCR.<br /><br />
+      <code>Rust</code> <code>egui</code> <code>MuPDF</code> <code>Offline OCR</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/will702/unlimited-ocr-mlx"><strong>unlimited-ocr-mlx</strong></a> <sup>★ 3</sup><br />
+      <strong>Quantized Unlimited-OCR on Apple Silicon.</strong> Runs Unlimited-OCR via MLX MXFP8 (mlx-vlm 0.6+) with native loading fixes for fast local document parsing and structured text extraction.<br /><sub><a href="https://huggingface.co/mlx-community/Unlimited-OCR-mxfp8">Hugging Face</a></sub><br /><br />
+      <code>Python</code> <code>MLX</code> <code>MXFP8</code> <code>Document Parsing</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ipo-tracker.site/"><strong>StockPro</strong></a><br />
+      <strong>Production research terminal for Indonesian equities.</strong> Connects automated IDX data pipelines, technical and fundamental analysis, broker-flow research, screeners, paper trading, and AI-assisted workflows. Source is private.<br /><sub><a href="https://ipo-tracker.site/">Live product</a> · <a href="https://play.google.com/store/apps/details?id=com.will702.uwtrackermobile">Google Play</a></sub><br /><br />
+      <code>Next.js</code> <code>TypeScript</code> <code>PostgreSQL</code> <code>Quant</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/will702/Quakesense.swiftpm"><strong>QuakeSense</strong></a><br />
+      <strong>Earthquake-survival simulation through physical interaction.</strong> A two-minute Swift Playground combining SpriteKit physics, Core Motion controls, procedural audio, seismic haptics, accessible feedback, and a scored debrief.<br /><br />
+      <code>SwiftUI</code> <code>SpriteKit</code> <code>Core Haptics</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/will702/statement-to-tikz"><strong>statement-to-tikz</strong></a> <sup>★ 1</sup><br />
+      <strong>Constraint-solved diagrams from olympiad geometry.</strong> Converts geometry statements into a GeometryIR, solves supported constraints with SciPy, emits standalone TikZ, and reports residuals or schematic fallbacks.<br /><br />
+      <code>Python</code> <code>SciPy</code> <code>TikZ</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://interactive-ml-drab.vercel.app/"><strong>Interactive ML</strong></a><br />
+      <strong>Browser laboratory for machine-learning intuition.</strong> Makes optimization, clustering, dimensionality reduction, and decision boundaries directly manipulable through real-time visual experiments.<br /><sub><a href="https://interactive-ml-drab.vercel.app/">Live lab</a> · <a href="https://github.com/will702/interactive-ml">Source</a></sub><br /><br />
+      <code>React</code> <code>TypeScript</code> <code>Data Viz</code>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Laundry Management System</strong><br />
+      <strong>Offline-first operations software for an Indonesian laundry.</strong> Covers receipts, server-verified pricing, ESC/POS thermal printing, scheduled reporting, audit history, and tool-constrained AI analysis. Source is private.<br /><br />
+      <code>NestJS</code> <code>Prisma</code> <code>SQLite</code> <code>Claude</code>
+    </td>
+  </tr>
+</table>
 
-**Speculative OCR decoding for Apple Silicon.** An MLX toolkit for DeepSeek-OCR-2, GLM-OCR, and Unlimited-OCR with training-free and neural draft modes, benchmarking, a Python API, and an OpenAI-compatible server.
+## Recently active
 
-`Python` `MLX` `Vision-Language Models` `Speculative Decoding`
+| Repository | Focus | Language | Updated |
+| :--- | :--- | :--- | :--- |
+| [ios-debloat](https://github.com/will702/ios-debloat) | Debloat iPhone (iOS), iPad (iPadOS), and Apple Watch (watchOS) from the terminal: 57 reversible .mobileconfig restrictions, DDM JSON, Encrypted DNS, terminal QR delivery, and live telemetry audit. Zero Python deps; AI-agent ready. | `Python` | Nov 2026 |
+| [notion-skill-ecosystem](https://github.com/will702/notion-skill-ecosystem) | Composable Notion skills, references and templates for Claude Code and the ntn CLI | `Python` | Nov 2026 |
+| [midtrans-kit](https://github.com/will702/midtrans-kit) | CLI + MCP server for seamless Midtrans payment integrations — create payments, test webhooks locally, scaffold integrations | `TypeScript` | Nov 2026 |
+| [secondbrain](https://github.com/will702/secondbrain) | A private, single-owner workspace for connected notes, tasks, deadlines, planning, and evidence-backed answers. | `Python` | Nov 2026 |
+| [pmax](https://github.com/will702/pmax) | Approve-everything Mac productivity CLI — stage, review per item, undo. Go + optional MLX/laya AI for semantic search and recursive self-improvement. | `Go` | Nov 2026 |
 
----
-
-### [StockPro](https://ipo-tracker.site/)
-
-**A production research terminal for Indonesian equities.** Connects IDX data pipelines, technical and fundamental analysis, broker-flow research, screeners, portfolio tooling, paper trading, and AI-assisted workflows.
-
-[Live product](https://ipo-tracker.site/) · [Google Play](https://play.google.com/store/apps/details?id=com.will702.uwtrackermobile)
-
-`Next.js` `TypeScript` `PostgreSQL` `Quantitative Finance`
-
----
-
-### [QuakeSense](https://github.com/will702/Quakesense.swiftpm)
-
-**An earthquake-survival simulation that teaches through physical interaction.** A two-minute Swift Playground combining SpriteKit physics, motion controls, procedural audio, seismic haptics, accessible feedback, and a scored debrief.
-
-`SwiftUI` `SpriteKit` `Core Haptics` `Core Motion`
-
----
-
-### [statement-to-tikz](https://github.com/will702/statement-to-tikz)
-
-**Constraint-solved diagrams from olympiad geometry statements.** Converts text into a GeometryIR, solves supported constraints with SciPy, emits standalone TikZ, and reports whether the result is exact or a schematic fallback.
-
-`Python` `SciPy` `TikZ` `Constraint Solving`
-
----
-
-### [Interactive ML](https://interactive-ml-drab.vercel.app/)
-
-**A browser laboratory for machine-learning intuition.** Makes optimization, clustering, dimensionality reduction, and decision boundaries directly manipulable through real-time visual experiments.
-
-[Live lab](https://interactive-ml-drab.vercel.app/) · [Source](https://github.com/will702/interactive-ml)
-
-`React` `TypeScript` `Data Visualization` `Interactive Learning`
-
----
-
-### Laundry Management System
-
-**Offline-first operations software built around a real Indonesian laundry workflow.** Covers receipts, server-verified pricing, ESC/POS printing, scheduled reporting, audit history, and tool-constrained AI analysis. Source is private.
-
-`NestJS` `Prisma` `React` `SQLite` `Claude`
-
----
-
-## Engineering toolbox
+## Engineering activity
 
 <div align="center">
 
-[![Core skills](https://skillicons.dev/icons?i=py,ts,cpp,swift,react,nextjs,nodejs,pytorch,tensorflow,postgres,supabase,docker,git,github,vercel&perline=15)](https://skillicons.dev)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/telemetry-dark.svg" />
+  <img width="100%" alt="Gregorius Willson's GitHub engineering telemetry" src="./profile/telemetry-light.svg" />
+</picture>
 
 </div>
 
+## Engineering toolbox
+
 | Area | Technologies |
-| --- | --- |
-| **ML systems** | MLX, PyTorch, transformers, ONNX, TensorFlow Lite, local inference, evaluation |
-| **Quant and data** | pandas, time-series modeling, automated ETL, backtesting, portfolio analytics |
-| **Product engineering** | TypeScript, React, Next.js, SwiftUI, Flutter, PostgreSQL, Playwright |
+| :--- | :--- |
+| **ML systems** | MLX, PyTorch, transformers, ONNX, TensorFlow Lite, speculative decoding, evaluation |
+| **Quant & data** | pandas, time-series modeling, automated ETL, backtesting, portfolio analytics |
+| **Product & systems** | TypeScript, React, Next.js, Rust, Go, SwiftUI, Flutter, PostgreSQL, Playwright |
 
 ## Selected recognition
 
@@ -90,23 +102,10 @@ I build measurable AI infrastructure, quantitative research systems, and product
 - **Stanford Math Tournament:** Distinguished Honorable Mention in Calculus among 1,700+ participants.
 - **BRICS Industrial Innovation Contest:** Top 10 in Green Industry among 100+ teams.
 
-## GitHub at a glance
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg" />
-    <img height="170" alt="Gregorius Willson's GitHub statistics" src="./profile/stats-light.svg" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg" />
-    <img height="170" alt="Most used languages" src="./profile/top-langs-light.svg" />
-  </picture>
-</p>
-
 ---
 
 <div align="center">
 
-[Portfolio](https://porto-showcase.vercel.app/) · [AI-readable profile](https://porto-showcase.vercel.app/llms.txt) · [GitHub](https://github.com/will702) · [LinkedIn](https://www.linkedin.com/in/gregorius-willson-b63650208/)
+[Portfolio](https://willson.id) · [AI-readable profile](https://github.com/will702/will702/blob/master/llms.txt) · [GitHub](https://github.com/will702) · [LinkedIn](https://www.linkedin.com/in/gregorius-willson-b63650208/)
 
 </div>

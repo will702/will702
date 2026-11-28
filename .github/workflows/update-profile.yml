@@ -1,0 +1,127 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "0 2 * * 1,4"
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - profile.config.json
+      - scripts/**
+      - templates/**
+      - .github/workflows/update-profile.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  isocalendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Generate isometric contribution calendar
+        uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
+        continue-on-error: true
+        with:
+          user: will702
+          token: ${{ secrets.PROFILE_PAT || secrets.GITHUB_TOKEN }}
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+          committer_branch: master
+          committer_message: "chore(profile): update isometric contribution calendar"
+          filename: profile/metrics-isocalendar.svg
+          base: ""
+          config_timezone: Asia/Jakarta
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: half-year
+          output_action: commit
+
+  profile:
+    needs:
+      - isocalendar
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: master
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Run generator unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Generate light summary cards
+        uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_PAT || secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: will702
+          BRANCH_NAME: master
+          TIME_ZONE: Asia/Jakarta
+          THEME: default
+          AUTO_PUSH: false
+          EXCLUDE: "HTML,CSS,Jupyter Notebook"
+
+      - name: Generate dark summary cards
+        uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_PAT || secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: will702
+          BRANCH_NAME: master
+          TIME_ZONE: Asia/Jakarta
+          THEME: github_dark
+          AUTO_PUSH: false
+          EXCLUDE: "HTML,CSS,Jupyter Notebook"
+
+      - name: Collect selected summary cards
+        run: |
+          mkdir -p profile/summary-light profile/summary-dark
+          for card in 4-productive-time.svg 2-most-commit-language.svg; do
+            if [ -f "profile-summary-card-output/default/$card" ]; then
+              cp "profile-summary-card-output/default/$card" "profile/summary-light/$card"
+            fi
+            if [ -f "profile-summary-card-output/github_dark/$card" ]; then
+              cp "profile-summary-card-output/github_dark/$card" "profile/summary-dark/$card"
+            fi
+          done
+          rm -rf profile-summary-card-output
+
+      - name: Build editorial SVGs, README, and llms.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_PAT || secrets.GITHUB_TOKEN }}
+        run: python3 scripts/build_profile.py
+
+      - name: Validate SVG XML integrity
+        run: |
+          python3 -c 'import glob, xml.etree.ElementTree as ET; files = sorted(glob.glob("profile/**/*.svg", recursive=True)); assert files; [ET.parse(f) for f in files]; print(f"Validated {len(files)} SVG files")'
+
+      - name: Commit updated profile artifacts
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md llms.txt profile/
+            git commit -m "chore(profile): refresh telemetry and README"
+            git push
+          else
+            echo "No profile changes detected."
+          fi

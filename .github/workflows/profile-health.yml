@@ -1,12 +1,16 @@
-name: Profile link health
+name: Profile health
 
 on:
   pull_request:
     paths:
       - README.md
       - llms.txt
+      - profile.config.json
+      - scripts/**
+      - templates/**
+      - tests/**
       - profile/**
-      - .github/workflows/profile-health.yml
+      - .github/workflows/**
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:
@@ -14,14 +18,32 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: profile-health-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  links:
+  health:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Run generator unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate SVG XML integrity
+        run: |
+          python3 -c 'import glob, xml.etree.ElementTree as ET; files = sorted(glob.glob("profile/**/*.svg", recursive=True)); assert files; [ET.parse(f) for f in files]; print(f"Validated {len(files)} SVG files")'
+
       - name: Check public links
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: >-
             --no-progress

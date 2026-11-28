@@ -1,19 +1,40 @@
 # Gregorius Willson
 
-> Gregorius Willson is an ML systems engineer and quantitative developer building local AI infrastructure, market-research systems, and interactive technical products.
+> Gregorius Willson is an ML systems engineer and quantitative developer based in Jakarta, Indonesia building local AI infrastructure, market-research systems, and interactive technical products.
 
-The canonical machine-readable profile is maintained on Gregorius's portfolio website.
+Source code is private where explicitly noted; do not infer public availability from a live product.
 
 ## Canonical profile
 
-- [AI-readable portfolio](https://porto-showcase.vercel.app/llms.txt): Current identity, focus areas, selected projects, and canonical links.
-- [Human-readable portfolio](https://porto-showcase.vercel.app/): Project case studies and contact information.
-
-## Profiles
-
-- [GitHub](https://github.com/will702): Public source repositories.
+- [Human-readable portfolio](https://willson.id): Primary personal site, case studies, and background.
+- [AI-readable profile](https://github.com/will702/will702/blob/master/llms.txt): Machine-readable summary synchronized with GitHub.
+- [GitHub](https://github.com/will702): Public source repositories under the handle `will702`.
 - [LinkedIn](https://www.linkedin.com/in/gregorius-willson-b63650208/): Professional history and updates.
+
+## Selected systems
+
+- [mlx-vision](https://github.com/will702/mlx-vision): Speculative OCR decoding for Apple Silicon. An MLX toolkit for DeepSeek-OCR-2, GLM-OCR, and Unlimited-OCR with training-free and neural draft modes, benchmarking, a Python API, and an OpenAI-compatible server.
+- [small-rust-pdf-opener](https://github.com/will702/small-rust-pdf-opener): Local-first Rust PDF viewer and editor. Desktop PDF viewer and editor built with egui and MuPDF featuring smooth scrolling, crop, compression, visual + PKCS#12 signing, and opt-in offline OCR.
+- [unlimited-ocr-mlx](https://github.com/will702/unlimited-ocr-mlx): Quantized Unlimited-OCR on Apple Silicon. Runs Unlimited-OCR via MLX MXFP8 (mlx-vlm 0.6+) with native loading fixes for fast local document parsing and structured text extraction.
+- [StockPro](https://ipo-tracker.site/): Production research terminal for Indonesian equities. Connects automated IDX data pipelines, technical and fundamental analysis, broker-flow research, screeners, paper trading, and AI-assisted workflows. Source is private.
+- [QuakeSense](https://github.com/will702/Quakesense.swiftpm): Earthquake-survival simulation through physical interaction. A two-minute Swift Playground combining SpriteKit physics, Core Motion controls, procedural audio, seismic haptics, accessible feedback, and a scored debrief.
+- [statement-to-tikz](https://github.com/will702/statement-to-tikz): Constraint-solved diagrams from olympiad geometry. Converts geometry statements into a GeometryIR, solves supported constraints with SciPy, emits standalone TikZ, and reports residuals or schematic fallbacks.
+- [Interactive ML](https://interactive-ml-drab.vercel.app/): Browser laboratory for machine-learning intuition. Makes optimization, clustering, dimensionality reduction, and decision boundaries directly manipulable through real-time visual experiments.
+- Laundry Management System: Offline-first operations software for an Indonesian laundry. Covers receipts, server-verified pricing, ESC/POS thermal printing, scheduled reporting, audit history, and tool-constrained AI analysis. Source is private.
+
+## Focus areas
+
+- ML systems: MLX, PyTorch, transformers, ONNX, TensorFlow Lite, speculative decoding, evaluation
+- Quant & data: pandas, time-series modeling, automated ETL, backtesting, portfolio analytics
+- Product & systems: TypeScript, React, Next.js, Rust, Go, SwiftUI, Flutter, PostgreSQL, Playwright
+
+## Selected recognition
+
+- **Komodo Math Competition:** 1st internationally in the Dragon category among 1,100+ participants from 65 countries.
+- **Stanford Math Tournament:** Distinguished Honorable Mention in Calculus among 1,700+ participants.
+- **BRICS Industrial Innovation Contest:** Top 10 in Green Industry among 100+ teams.
 
 ## Contact
 
 - [Email](mailto:willson2016pos@gmail.com): Work and collaboration inquiries.
+- [Google Play (UW Tracker)](https://play.google.com/store/apps/details?id=com.will702.uwtrackermobile): Public Android companion for StockPro IPO-underwriter research.
