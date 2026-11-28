@@ -94,6 +94,21 @@
 
 </div>
 
+<details>
+<summary><strong>Commit cadence &amp; productive hours (UTC+7 / Jakarta)</strong></summary>
+<br />
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/summary-dark/4-productive-time.svg" />
+    <img height="185" alt="Productive coding hours (Asia/Jakarta)" src="./profile/summary-light/4-productive-time.svg" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/summary-dark/2-most-commit-language.svg" />
+    <img height="185" alt="Most commits by language" src="./profile/summary-light/2-most-commit-language.svg" />
+  </picture>
+</p>
+</details>
+
 ## Engineering toolbox
 
 | Area | Technologies |
