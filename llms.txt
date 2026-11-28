@@ -7,7 +7,7 @@ Source code is private where explicitly noted; do not infer public availability 
 ## Canonical profile
 
 - [Human-readable portfolio](https://willson.id): Primary personal site, case studies, and background.
-- [AI-readable profile](https://github.com/will702/will702/blob/master/llms.txt): Machine-readable summary synchronized with GitHub.
+- [AI-readable profile](https://raw.githubusercontent.com/will702/will702/master/llms.txt): Machine-readable summary synchronized with GitHub.
 - [GitHub](https://github.com/will702): Public source repositories under the handle `will702`.
 - [LinkedIn](https://www.linkedin.com/in/gregorius-willson-b63650208/): Professional history and updates.
 

@@ -8,7 +8,7 @@
 <br />
 <br />
 
-[Portfolio](https://willson.id) · [AI Profile (`llms.txt`)](https://github.com/will702/will702/blob/master/llms.txt) · [LinkedIn](https://www.linkedin.com/in/gregorius-willson-b63650208/) · [Email](mailto:willson2016pos@gmail.com) · [Google Play](https://play.google.com/store/apps/details?id=com.will702.uwtrackermobile)
+[Portfolio](https://willson.id) · [AI Profile (`llms.txt`)](https://raw.githubusercontent.com/will702/will702/master/llms.txt) · [LinkedIn](https://www.linkedin.com/in/gregorius-willson-b63650208/) · [Email](mailto:willson2016pos@gmail.com) · [Google Play](https://play.google.com/store/apps/details?id=com.will702.uwtrackermobile)
 
 </div>
 
@@ -112,6 +112,6 @@
 
 <div align="center">
 
-[Portfolio](https://willson.id) · [AI-readable profile](https://github.com/will702/will702/blob/master/llms.txt) · [GitHub](https://github.com/will702) · [LinkedIn](https://www.linkedin.com/in/gregorius-willson-b63650208/)
+[Portfolio](https://willson.id) · [AI-readable profile](https://raw.githubusercontent.com/will702/will702/master/llms.txt) · [GitHub](https://github.com/will702) · [LinkedIn](https://www.linkedin.com/in/gregorius-willson-b63650208/)
 
 </div>

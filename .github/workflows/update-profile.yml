@@ -75,9 +75,18 @@ jobs:
           USERNAME: will702
           BRANCH_NAME: master
           TIME_ZONE: Asia/Jakarta
-          THEME: default
+          THEME: github
           AUTO_PUSH: false
           EXCLUDE: "HTML,CSS,Jupyter Notebook"
+
+      - name: Collect light summary cards
+        run: |
+          mkdir -p profile/summary-light
+          for card in 4-productive-time.svg 2-most-commit-language.svg; do
+            if [ -f "profile-summary-card-output/github/$card" ]; then
+              cp "profile-summary-card-output/github/$card" "profile/summary-light/$card"
+            fi
+          done
 
       - name: Generate dark summary cards
         uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
@@ -92,13 +101,10 @@ jobs:
           AUTO_PUSH: false
           EXCLUDE: "HTML,CSS,Jupyter Notebook"
 
-      - name: Collect selected summary cards
+      - name: Collect dark summary cards
         run: |
-          mkdir -p profile/summary-light profile/summary-dark
+          mkdir -p profile/summary-dark
           for card in 4-productive-time.svg 2-most-commit-language.svg; do
-            if [ -f "profile-summary-card-output/default/$card" ]; then
-              cp "profile-summary-card-output/default/$card" "profile/summary-light/$card"
-            fi
             if [ -f "profile-summary-card-output/github_dark/$card" ]; then
               cp "profile-summary-card-output/github_dark/$card" "profile/summary-dark/$card"
             fi
@@ -116,10 +122,10 @@ jobs:
 
       - name: Commit updated profile artifacts
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
+          git add README.md llms.txt profile/
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md llms.txt profile/
             git commit -m "chore(profile): refresh telemetry and README"
             git push
           else
