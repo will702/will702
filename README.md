@@ -71,11 +71,11 @@
 
 | Repository | Focus | Language | Updated |
 | :--- | :--- | :--- | :--- |
+| [editorial-portfolio-template](https://github.com/will702/editorial-portfolio-template) | Minimalist editorial developer portfolio template with light/dark themes, 5 accent presets, and A4 PDF export. Built with React, TypeScript & Vite. | `TypeScript` | Dec 2026 |
 | [ios-debloat](https://github.com/will702/ios-debloat) | Debloat iPhone (iOS), iPad (iPadOS), and Apple Watch (watchOS) from the terminal: 57 reversible .mobileconfig restrictions, DDM JSON, Encrypted DNS, terminal QR delivery, and live telemetry audit. Zero Python deps; AI-agent ready. | `Python` | Nov 2026 |
 | [notion-skill-ecosystem](https://github.com/will702/notion-skill-ecosystem) | Composable Notion skills, references and templates for Claude Code and the ntn CLI | `Python` | Nov 2026 |
 | [midtrans-kit](https://github.com/will702/midtrans-kit) | CLI + MCP server for seamless Midtrans payment integrations — create payments, test webhooks locally, scaffold integrations | `TypeScript` | Nov 2026 |
 | [secondbrain](https://github.com/will702/secondbrain) | A private, single-owner workspace for connected notes, tasks, deadlines, planning, and evidence-backed answers. | `Python` | Nov 2026 |
-| [pmax](https://github.com/will702/pmax) | Approve-everything Mac productivity CLI — stage, review per item, undo. Go + optional MLX/laya AI for semantic search and recursive self-improvement. | `Go` | Nov 2026 |
 
 ## Engineering activity
 
