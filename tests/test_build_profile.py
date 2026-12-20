@@ -34,8 +34,8 @@ class BuildProfileTests(unittest.TestCase):
                 tree = ET.fromstring(svg_path.read_text(encoding="utf-8"))
                 self.assertTrue(tree.tag.endswith("svg"))
 
-            self.assertIn("#fbfbfd", (root / "profile" / "hero-light.svg").read_text())
-            self.assertIn("#0d1117", (root / "profile" / "hero-dark.svg").read_text())
+            self.assertIn("#f8f5ef", (root / "profile" / "hero-light.svg").read_text())
+            self.assertIn("#211d22", (root / "profile" / "hero-dark.svg").read_text())
 
             readme = (root / "README.md").read_text(encoding="utf-8")
             llms = (root / "llms.txt").read_text(encoding="utf-8")
@@ -46,6 +46,10 @@ class BuildProfileTests(unittest.TestCase):
                 self.assertIn("small-rust-pdf-opener", doc)
                 self.assertIn("unlimited-ocr-mlx", doc)
 
+            self.assertIn("# Gregorius Willson", readme)
+            self.assertIn("<summary>Detailed activity</summary>", readme)
+            self.assertIn("Weekly contributions, oldest to latest", readme)
+            self.assertNotIn('<td width="50%"', readme)
             self.assertNotIn("metrics-isocalendar.svg", readme)
             self.assertNotIn("4-productive-time.svg", readme)
 
@@ -116,14 +120,17 @@ class BuildProfileTests(unittest.TestCase):
             ],
         )
 
-        hero = build_profile.render_hero_svg(config, metrics, "dark")
+        hero = build_profile.render_hero_svg(config, "dark")
         telemetry = build_profile.render_telemetry_svg(config, metrics, "light")
         ET.fromstring(hero)
         ET.fromstring(telemetry)
         self.assertIn("No language telemetry available yet.", telemetry)
 
-        recent_md = build_profile.render_recent_activity_md(metrics)
-        self.assertIn("\\|", recent_md)
+        recent_html = build_profile.render_recent_activity_html(metrics)
+        self.assertIn("alpha&amp;beta", recent_html)
+        self.assertIn("A &amp; B &lt;script&gt; | pipes &gt;", recent_html)
+        self.assertNotIn("<script>", recent_html)
+        self.assertEqual(telemetry.count("<title>Week "), 12)
 
 
 if __name__ == "__main__":

@@ -22,34 +22,29 @@ EXCLUDED_LANGUAGES = {"HTML", "CSS", "Jupyter Notebook"}
 
 THEMES: dict[str, dict[str, str]] = {
     "light": {
-        "bg": "#fbfbfd",
-        "surface": "#ffffff",
-        "border": "#e5e5ea",
-        "grid": "#ebebf0",
-        "ink": "#1d1d1f",
-        "muted": "#6e6e73",
-        "subtle": "#86868b",
-        "accent": "#0071e3",
-        "accent_soft": "#e8f2fd",
-        "bar_bg": "#ececf1",
-        "spark_dim": "#c5dffb",
-        "pill_bg": "#f2f2f7",
+        "bg": "#f8f5ef",
+        "surface": "#fffdf9",
+        "border": "#ded5d9",
+        "ink": "#241e23",
+        "muted": "#5e525d",
+        "accent": "#654771",
+        "tint": "#efe4f1",
+        "bar": "#ad88b8",
     },
     "dark": {
-        "bg": "#0d1117",
-        "surface": "#161b22",
-        "border": "#30363d",
-        "grid": "#21262d",
-        "ink": "#f5f5f7",
-        "muted": "#a1a1a6",
-        "subtle": "#8b949e",
-        "accent": "#2997ff",
-        "accent_soft": "#13293d",
-        "bar_bg": "#21262d",
-        "spark_dim": "#1c3a5e",
-        "pill_bg": "#1f242c",
+        "bg": "#211d22",
+        "surface": "#2b252d",
+        "border": "#493f49",
+        "ink": "#f8f0e9",
+        "muted": "#d0c2cd",
+        "accent": "#e2c6eb",
+        "tint": "#423048",
+        "bar": "#916e9c",
     },
 }
+
+DISPLAY_FONT = "Georgia, 'Times New Roman', serif"
+UI_FONT = "system-ui, 'Segoe UI', sans-serif"
 
 FALLBACK_LANG_COLORS = [
     "#0071e3",
@@ -411,260 +406,193 @@ def validate_svg(svg_text: str, name: str) -> str:
     return svg_text
 
 
-def render_hero_svg(config: dict[str, Any], metrics: ProfileMetrics, theme_name: str) -> str:
-    """Render an editorial dual-theme hero SVG banner."""
+def render_hero_svg(config: dict[str, Any], theme_name: str) -> str:
+    """Render the profile masthead. The README carries the selectable identity."""
     t = THEMES[theme_name]
     identity = config["identity"]
     monogram = esc(identity["monogram"])
-    handle_upper = esc(identity["handle"].upper())
-    name = esc(identity["name"])
-    role = esc(identity["role"])
-    hero_line = esc(identity["hero_line"])
-    pill_text = esc(f"{identity['short_location']} · {metrics.public_repos:,} PUBLIC REPOS")
+    handle = esc(identity["handle"])
+    location = esc(identity["short_location"])
 
-    # Subtle architectural dot grid in the right margin
-    dots: list[str] = []
-    for row in range(5):
-        for col in range(8):
-            cx = 674 + col * 20
-            cy = 70 + row * 18
-            opacity = 0.55 if (row + col) % 2 == 0 else 0.28
-            dots.append(
-                f'<circle cx="{cx}" cy="{cy}" r="1.5" fill="{t["grid"]}" opacity="{opacity}" />'
-            )
-
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="176" viewBox="0 0 860 176" fill="none" role="img" aria-label="{name} — {role}">
-  <rect x="0.5" y="0.5" width="859" height="175" rx="14" fill="{t["bg"]}" stroke="{t["border"]}" />
-  <line x1="28" y1="60" x2="832" y2="60" stroke="{t["border"]}" stroke-width="1" />
-  <g>{''.join(dots)}</g>
-  <rect x="28" y="20" width="28" height="28" rx="7" fill="{t["accent"]}" />
-  <text x="42" y="38.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ffffff" letter-spacing="0.06em">{monogram}</text>
-  <text x="68" y="38.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="{t["muted"]}" letter-spacing="0.1em">{handle_upper} / PROFILE</text>
-  <rect x="596" y="21" width="236" height="26" rx="13" fill="{t["pill_bg"]}" stroke="{t["border"]}" />
-  <text x="714" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="{t["muted"]}" letter-spacing="0.06em">{pill_text}</text>
-  <text x="28" y="100" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="{t["ink"]}" letter-spacing="-0.02em">{name}</text>
-  <text x="28" y="126" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="{t["accent"]}">{role}</text>
-  <text x="28" y="150" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="{t["muted"]}">{hero_line}</text>
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="720" height="146" viewBox="0 0 720 146" fill="none">
+  <rect x=".5" y=".5" width="719" height="145" rx="16" fill="{t["bg"]}" stroke="{t["border"]}" />
+  <rect x="24" y="24" width="108" height="98" rx="12" fill="{t["tint"]}" />
+  <text x="78" y="89" fill="{t["accent"]}" text-anchor="middle" font-family="{DISPLAY_FONT}" font-size="48">{monogram}</text>
+  <path d="M158 24v98m0-49h186m46 0h306" stroke="{t["border"]}" />
+  <circle cx="367" cy="73" r="8" fill="{t["accent"]}" />
+  <text x="690" y="59" fill="{t["ink"]}" text-anchor="end" font-family="{UI_FONT}" font-size="32" font-weight="600">@{handle}</text>
+  <text x="690" y="108" fill="{t["muted"]}" text-anchor="end" font-family="{UI_FONT}" font-size="22" letter-spacing="1.5">{location}</text>
 </svg>
 """
     return validate_svg(svg, f"hero-{theme_name}.svg")
 
 
-def render_telemetry_svg(config: dict[str, Any], metrics: ProfileMetrics, theme_name: str) -> str:
-    """Render an editorial dual-theme telemetry & language mix SVG card."""
-    t = THEMES[theme_name]
-    identity = config["identity"]
-    name = esc(identity["name"])
-
-    kpis = [
-        (f"{metrics.total_contributions_12m:,}", "12m contributions"),
-        (f"{metrics.public_repos:,}", "Public repos"),
-        (f"{metrics.pull_requests_12m:,}", "Pull requests"),
-        (f"{metrics.total_stars:,}", "Repo stars"),
+def telemetry_metrics(metrics: ProfileMetrics) -> list[tuple[str, str, int]]:
+    return [
+        ("Contributions", "Contributions (12 months)", metrics.total_contributions_12m),
+        ("Public repos", "Public repositories", metrics.public_repos),
+        ("Pull requests", "Pull requests (12 months)", metrics.pull_requests_12m),
+        ("Repo stars", "Repository stars", metrics.total_stars),
     ]
-    kpi_svg: list[str] = []
-    for idx, (val, label) in enumerate(kpis):
-        x = 28 + idx * 96
-        kpi_svg.append(
-            f'<text x="{x}" y="66" font-family="-apple-system, BlinkMacSystemFont, \'SF Pro Display\', \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="{t["ink"]}" letter-spacing="-0.02em">{esc(val)}</text>'
-        )
-        kpi_svg.append(
-            f'<text x="{x}" y="82" font-family="-apple-system, BlinkMacSystemFont, \'SF Pro Text\', \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="{t["muted"]}">{esc(label)}</text>'
+
+
+def weekly_contributions(metrics: ProfileMetrics) -> list[int]:
+    counts = metrics.weekly_counts[-12:]
+    return [0] * (12 - len(counts)) + counts
+
+
+def render_telemetry_svg(config: dict[str, Any], metrics: ProfileMetrics, theme_name: str) -> str:
+    """Lay out metrics, weekly contributions, and language mix at phone width."""
+    t = THEMES[theme_name]
+    name = esc(config["identity"]["name"])
+    counts = weekly_contributions(metrics)
+    peak = max(counts)
+    baseline = 354
+    languages = metrics.top_languages[:6]
+    height = 492 + max(len(languages), 1) * 26
+
+    tiles = []
+    for idx, (label, _, value) in enumerate(telemetry_metrics(metrics)):
+        x = 20 + (idx % 2) * 184
+        y = 54 + (idx // 2) * 88
+        number = f"{value:,}"
+        font_size = min(30, 235 // len(number))
+        tiles.append(
+            f'<rect x="{x}" y="{y}" width="176" height="80" rx="10" fill="{t["surface"]}" />'
+            f'<text x="{x + 12}" y="{y + 38}" font-size="{font_size}" fill="{t["ink"]}">{number}</text>'
+            f'<text x="{x + 12}" y="{y + 63}" font-size="17" fill="{t["muted"]}">{label}</text>'
         )
 
-    # 12-week cadence bar chart
-    counts = metrics.weekly_counts[-12:] if metrics.weekly_counts else [0] * 12
-    max_week = max(counts) if counts else 0
-    scale_max = max(max_week, 1)
-    baseline_y = 186
-    max_bar_h = 54
-    bars_svg: list[str] = []
+    bars = []
     for idx, count in enumerate(counts):
-        bx = 28 + idx * 32
-        bar_h = max(4, round((count / scale_max) * max_bar_h)) if count > 0 else 3
-        by = baseline_y - bar_h
-        if count == 0:
-            fill = t["bar_bg"]
-        elif count == max_week:
+        size = max(3, round(count / max(peak, 1) * 76))
+        fill = t["bar"] if count else t["border"]
+        if count == peak and peak > 0:
             fill = t["accent"]
-        else:
-            fill = t["spark_dim"]
-        bars_svg.append(
-            f'<rect x="{bx}" y="{by}" width="20" height="{bar_h}" rx="4" fill="{fill}"><title>Week {idx + 1}: {count} contributions</title></rect>'
+        bars.append(
+            f'<rect x="{23 + idx * 30}" y="{baseline - size}" width="23" height="{size}" rx="3" fill="{fill}">'
+            f'<title>Week {idx + 1}: {count:,} contributions</title></rect>'
         )
 
-    peak_label = esc(f"peak {max_week}/wk")
-
-    # Right panel: language mix segmented bar + 2x3 legend
-    langs = metrics.top_languages[:6]
-    bar_x = 458
-    bar_y = 54
-    bar_w = 374
-    bar_h = 10
-    clip_id = f"lang-clip-{theme_name}"
-
-    segments_svg: list[str] = []
-    legend_svg: list[str] = []
-    if langs:
-        total_pct = sum(lang.pct for lang in langs) or 100.0
-        cur_x = float(bar_x)
-        for idx, lang in enumerate(langs):
-            if idx == len(langs) - 1:
-                seg_w = max(0.0, (bar_x + bar_w) - cur_x)
-            else:
-                seg_w = (lang.pct / total_pct) * bar_w
-            segments_svg.append(
-                f'<rect x="{cur_x:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}" fill="{esc(lang.color)}" />'
-            )
-            cur_x += seg_w
-
-            col = idx % 2
-            row = idx // 2
-            lx = 458 + col * 194
-            ly = 98 + row * 36
-            pct_x = lx + 178
-            legend_svg.append(
-                f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{esc(lang.color)}" />'
-                f'<text x="{lx + 16}" y="{ly}" font-family="-apple-system, BlinkMacSystemFont, \'SF Pro Text\', \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="{t["ink"]}">{esc(lang.name)}</text>'
-                f'<text x="{pct_x}" y="{ly}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{t["muted"]}">{lang.pct:.1f}%</text>'
-                f'<line x1="{lx}" y1="{ly + 11}" x2="{pct_x}" y2="{ly + 11}" stroke="{t["grid"]}" stroke-width="1" />'
-            )
-    else:
-        segments_svg.append(
-            f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="{t["bar_bg"]}" />'
+    segments = []
+    legend = []
+    total_pct = sum(language.pct for language in languages) or 1
+    x = 20.0
+    for idx, language in enumerate(languages):
+        size = 360 * language.pct / total_pct
+        color = esc(language.color)
+        label = language.name if len(language.name) <= 23 else f"{language.name[:22]}…"
+        y = 490 + idx * 26
+        segments.append(f'<rect x="{x:.2f}" y="443" width="{size:.2f}" height="10" fill="{color}" />')
+        legend.append(
+            f'<circle cx="27" cy="{y - 5}" r="5" fill="{color}" />'
+            f'<text x="42" y="{y}" font-size="17" fill="{t["ink"]}">{esc(label)}</text>'
+            f'<text x="380" y="{y}" text-anchor="end" font-size="17" fill="{t["muted"]}">{language.pct:.1f}%</text>'
         )
-        legend_svg.append(
-            f'<text x="{bar_x}" y="104" font-family="-apple-system, BlinkMacSystemFont, \'SF Pro Text\', \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="12" fill="{t["muted"]}">No language telemetry available yet.</text>'
+        x += size
+    if not languages:
+        legend.append(
+            f'<text x="20" y="490" font-size="17" fill="{t["muted"]}">No language telemetry available yet.</text>'
         )
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="228" viewBox="0 0 860 228" fill="none" role="img" aria-label="{name}'s GitHub telemetry">
-  <defs>
-    <clipPath id="{clip_id}">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" />
-    </clipPath>
-  </defs>
-  <rect x="0.5" y="0.5" width="859" height="227" rx="14" fill="{t["bg"]}" stroke="{t["border"]}" />
-  <line x1="430" y1="22" x2="430" y2="206" stroke="{t["border"]}" stroke-width="1" />
-  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="{t["muted"]}" letter-spacing="0.08em">ENGINEERING ACTIVITY · 12M</text>
-  {''.join(kpi_svg)}
-  <text x="28" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="{t["subtle"]}" letter-spacing="0.08em">12-WEEK CADENCE</text>
-  <text x="400" y="114" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="{t["subtle"]}">{peak_label}</text>
-  <line x1="28" y1="{baseline_y}" x2="400" y2="{baseline_y}" stroke="{t["border"]}" stroke-width="1" />
-  {''.join(bars_svg)}
-  <text x="28" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="{t["subtle"]}">12w ago</text>
-  <text x="400" y="204" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="{t["subtle"]}">now</text>
-  <text x="458" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="{t["muted"]}" letter-spacing="0.08em">LANGUAGE MIX · OWNED REPOS</text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{t["bar_bg"]}" />
-  <g clip-path="url(#{clip_id})">{''.join(segments_svg)}</g>
-  {''.join(legend_svg)}
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="400" height="{height}" viewBox="0 0 400 {height}" role="img" aria-labelledby="telemetry-title" font-family="{UI_FONT}">
+  <title id="telemetry-title">{name}’s GitHub engineering activity</title>
+  <defs><clipPath id="language-bar"><rect x="20" y="443" width="360" height="10" rx="5" /></clipPath></defs>
+  <rect x=".5" y=".5" width="399" height="{height - 1}" rx="16" fill="{t["bg"]}" stroke="{t["border"]}" />
+  <text x="20" y="35" font-size="22" fill="{t["ink"]}" font-family="{DISPLAY_FONT}">GitHub at a glance</text>
+  <text x="380" y="35" text-anchor="end" font-size="16" fill="{t["muted"]}">12-month activity</text>
+  {''.join(tiles)}
+  <path d="M20 240h360M20 395h360" stroke="{t["border"]}" />
+  <text x="20" y="270" font-size="21" fill="{t["ink"]}" font-family="{DISPLAY_FONT}">Weekly contributions</text>
+  <text x="380" y="270" text-anchor="end" font-size="16" fill="{t["muted"]}">Peak {peak:,}</text>
+  <path d="M20 {baseline}h360" stroke="{t["border"]}" />
+  {''.join(bars)}
+  <text x="20" y="378" font-size="16" fill="{t["muted"]}">Oldest week</text>
+  <text x="380" y="378" text-anchor="end" font-size="16" fill="{t["muted"]}">Latest week</text>
+  <text x="20" y="423" font-size="21" fill="{t["ink"]}" font-family="{DISPLAY_FONT}">Language mix</text>
+  <text x="380" y="423" text-anchor="end" font-size="16" fill="{t["muted"]}">Top languages by bytes</text>
+  <rect x="20" y="443" width="360" height="10" rx="5" fill="{t["border"]}" />
+  <g clip-path="url(#language-bar)">{''.join(segments)}</g>
+  {''.join(legend)}
 </svg>
 """
     return validate_svg(svg, f"telemetry-{theme_name}.svg")
 
 
 def render_selected_systems_html(config: dict[str, Any], metrics: ProfileMetrics) -> str:
-    """Render the 2-column GitHub-safe HTML grid of selected systems."""
-    systems = config.get("featured_systems", [])
-    rows: list[str] = ["<table>"]
-
-    for i in range(0, len(systems), 2):
-        rows.append("  <tr>")
-        for j in range(2):
-            if i + j >= len(systems):
-                rows.append('    <td width="50%" valign="top"></td>')
-                continue
-            item = systems[i + j]
-            name = esc(item["name"])
-            url = item.get("url")
-            title_html = (
-                f'<a href="{esc(url)}"><strong>{name}</strong></a>'
-                if url
-                else f"<strong>{name}</strong>"
-            )
-            repo_key = (item.get("repo") or "").lower()
-            stars = metrics.repo_stars.get(repo_key, 0)
-            star_html = f" <sup>★ {stars}</sup>" if stars > 0 else ""
-
-            extra_links = item.get("links") or []
-            links_html = ""
-            if extra_links:
-                parts = [
-                    f'<a href="{esc(lnk["url"])}">{esc(lnk["label"])}</a>'
-                    for lnk in extra_links
-                ]
-                links_html = f"<br /><sub>{' · '.join(parts)}</sub>"
-
-            tags_html = " ".join(f"<code>{esc(tag)}</code>" for tag in item.get("tags", []))
-            tagline = esc(item["tagline"])
-            summary = esc(item["summary"])
-
-            rows.append(
-                '    <td width="50%" valign="top">\n'
-                f"      {title_html}{star_html}<br />\n"
-                f"      <strong>{tagline}</strong> {summary}{links_html}<br /><br />\n"
-                f"      {tags_html}\n"
-                "    </td>"
-            )
-        rows.append("  </tr>")
-
-    rows.append("</table>")
-    return "\n".join(rows)
+    """Render single-column GitHub headings with project details and links."""
+    entries = []
+    for item in config.get("featured_systems", []):
+        name = esc(item["name"])
+        url = item.get("url")
+        title = f'<a href="{esc(url)}">{name}</a>' if url else name
+        stars = metrics.repo_stars.get((item.get("repo") or "").lower(), 0)
+        tags = " ".join(f"<code>{esc(tag)}</code>" for tag in item.get("tags", []))
+        links = [
+            f'<a href="{esc(link["url"])}">{esc(link["label"])}</a>'
+            for link in item.get("links", [])
+        ]
+        metadata = [*links, tags]
+        if stars:
+            metadata.append(f"{stars:,} {'star' if stars == 1 else 'stars'}")
+        entries.append(
+            f"<h3>{title}</h3>\n"
+            f"<p><strong>{esc(item['tagline'])}</strong> {esc(item['summary'])}</p>\n"
+            f"<p>{' · '.join(filter(None, metadata))}</p>"
+        )
+    return "\n\n".join(entries)
 
 
-def render_recent_activity_md(metrics: ProfileMetrics) -> str:
-    """Render the compact Markdown table of recently active public repos."""
+def render_recent_activity_html(metrics: ProfileMetrics) -> str:
+    """Render a wrap-friendly feed of recently active public repositories."""
     if not metrics.recent_repos:
         return "_Recent public repository telemetry will populate on the next scheduled sync._"
 
-    lines = [
-        "| Repository | Focus | Language | Updated |",
-        "| :--- | :--- | :--- | :--- |",
-    ]
+    entries = []
     for repo in metrics.recent_repos:
-        name = sanitize_cell(repo.name)
-        desc = sanitize_cell(repo.description)
-        lang = sanitize_cell(repo.language)
+        description = f"<br />{esc(' '.join(repo.description.split()))}" if repo.description else ""
         updated = format_month_year(repo.pushed_at)
-        lines.append(f"| [{name}]({repo.url}) | {desc} | `{lang}` | {updated} |")
-    return "\n".join(lines)
-
-
-def render_deep_dive_analytics_md(root: Path) -> str:
-    """Include Actions-generated metrics/summary cards when present on disk."""
-    blocks: list[str] = []
-
-    iso_path = root / "profile" / "metrics-isocalendar.svg"
-    if iso_path.exists():
-        blocks.append(
-            '<div align="center">\n\n'
-            '<img width="100%" alt="Isometric contribution calendar" src="./profile/metrics-isocalendar.svg" />\n\n'
-            "</div>"
+        details = " · ".join(filter(None, (repo.language, updated)))
+        metadata = f"<br /><sub>{esc(details)}</sub>" if details else ""
+        entries.append(
+            f'  <li><a href="{esc(repo.url)}"><strong>{esc(repo.name)}</strong></a>'
+            f"{description}{metadata}</li>"
         )
+    return "\n".join(["<ul>", *entries, "</ul>"])
 
-    prod_light = root / "profile" / "summary-light" / "4-productive-time.svg"
-    prod_dark = root / "profile" / "summary-dark" / "4-productive-time.svg"
-    lang_light = root / "profile" / "summary-light" / "2-most-commit-language.svg"
-    lang_dark = root / "profile" / "summary-dark" / "2-most-commit-language.svg"
 
-    if prod_light.exists() and prod_dark.exists() and lang_light.exists() and lang_dark.exists():
-        blocks.append(
-            "<details>\n"
-            "<summary><strong>Commit cadence &amp; productive hours (UTC+7 / Jakarta)</strong></summary>\n"
-            "<br />\n"
-            '<p align="center">\n'
-            "  <picture>\n"
-            '    <source media="(prefers-color-scheme: dark)" srcset="./profile/summary-dark/4-productive-time.svg" />\n'
-            '    <img height="185" alt="Productive coding hours (Asia/Jakarta)" src="./profile/summary-light/4-productive-time.svg" />\n'
-            "  </picture>\n"
-            "  <picture>\n"
-            '    <source media="(prefers-color-scheme: dark)" srcset="./profile/summary-dark/2-most-commit-language.svg" />\n'
-            '    <img height="185" alt="Most commits by language" src="./profile/summary-light/2-most-commit-language.svg" />\n'
-            "  </picture>\n"
-            "</p>\n"
-            "</details>"
-        )
+def render_telemetry_details(root: Path, metrics: ProfileMetrics) -> str:
+    """Include the underlying chart data and available Actions graphics."""
+    totals = " · ".join(f"{label}: {value:,}" for _, label, value in telemetry_metrics(metrics))
+    weeks = " → ".join(f"{count:,}" for count in weekly_contributions(metrics))
+    languages = " · ".join(
+        f"{language.name}: {language.pct:.1f}%" for language in metrics.top_languages[:6]
+    ) or "No language telemetry available yet."
+    blocks = [
+        "<details>\n<summary>Detailed activity</summary>",
+        f"<p>{esc(totals)}</p>",
+        f"<p><strong>Weekly contributions, oldest to latest</strong><br />{esc(weeks)}</p>",
+        f"<p><strong>Top languages by bytes in owned public repositories</strong><br />{esc(languages)}</p>",
+    ]
 
-    return "\n\n".join(blocks)
+    if (root / "profile/metrics-isocalendar.svg").exists():
+        blocks.append('<p><img alt="Isometric contribution calendar" src="./profile/metrics-isocalendar.svg" /></p>')
+
+    for filename, alt in (
+        ("4-productive-time.svg", "Productive coding hours (Asia/Jakarta)"),
+        ("2-most-commit-language.svg", "Most commits by language"),
+    ):
+        light = f"profile/summary-light/{filename}"
+        dark = f"profile/summary-dark/{filename}"
+        if (root / light).exists() and (root / dark).exists():
+            blocks.append(
+                "<p><picture>\n"
+                f'  <source media="(prefers-color-scheme: dark)" srcset="./{dark}" />\n'
+                f'  <img alt="{alt}" src="./{light}" />\n'
+                "</picture></p>"
+            )
+
+    return "\n\n".join([*blocks, "</details>"])
 
 
 def render_toolbox_md(config: dict[str, Any]) -> str:
@@ -732,9 +660,10 @@ def render_all(root: Path, metrics: ProfileMetrics) -> dict[Path, str]:
         readme_tmpl,
         {
             **shared_tokens,
+            "HERO_LINE": identity["hero_line"],
             "SELECTED_SYSTEMS": render_selected_systems_html(config, metrics),
-            "RECENT_ACTIVITY": render_recent_activity_md(metrics),
-            "DEEP_DIVE_ANALYTICS": render_deep_dive_analytics_md(root),
+            "RECENT_ACTIVITY": render_recent_activity_html(metrics),
+            "DEEP_DIVE_ANALYTICS": render_telemetry_details(root, metrics),
             "TOOLBOX": render_toolbox_md(config),
             "RECOGNITION": render_recognition_md(config),
         },
@@ -753,8 +682,8 @@ def render_all(root: Path, metrics: ProfileMetrics) -> dict[Path, str]:
     )
 
     outputs: dict[Path, str] = {
-        root / "profile" / "hero-light.svg": render_hero_svg(config, metrics, "light"),
-        root / "profile" / "hero-dark.svg": render_hero_svg(config, metrics, "dark"),
+        root / "profile" / "hero-light.svg": render_hero_svg(config, "light"),
+        root / "profile" / "hero-dark.svg": render_hero_svg(config, "dark"),
         root / "profile" / "telemetry-light.svg": render_telemetry_svg(config, metrics, "light"),
         root / "profile" / "telemetry-dark.svg": render_telemetry_svg(config, metrics, "dark"),
         root / "README.md": readme_content,
